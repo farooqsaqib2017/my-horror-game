@@ -27,10 +27,7 @@ h1{margin:0 0 4px;color:#ff4a4a;letter-spacing:4px;font-size:30px}h2{margin:0 0 
 #fb{position:relative;height:44px;background:#222;border-radius:8px;margin:14px 0;overflow:hidden}#fz{position:absolute;top:0;bottom:0;background:#3c5a}#fk{position:absolute;top:0;bottom:0;width:6px;background:#fff}
 .wr{display:flex;justify-content:space-around;gap:20px}.wr div{display:flex;flex-direction:column;gap:10px}.nd{width:64px;height:52px;border:3px solid #0000}.nd.on{border-color:#fff}.nd.dn{border-color:#fff;opacity:.35}
 .rd{font:700 30px monospace;letter-spacing:10px;background:#000;border-radius:8px;padding:10px;margin:6px 0;color:#5f8}.kp{min-height:56px;font-size:20px}.big{width:100%;min-height:64px;font-size:20px}
-</style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9778514670581715"
-     crossorigin="anonymous"></script>
-</head><body>
+</style></head><body>
 <canvas id="c"></canvas>
 <div id="hud"><span id="hs"></span><span id="ht"></span><span id="hp" style="color:#ffd35a"></span><span>STA <span class="bar"><i id="hst" style="background:#5ad"></i></span></span><span>BAT <span class="bar"><i id="hba" style="background:#fc4"></i></span></span>
 <button id="bw">◎ PING</button><button id="bp">II</button><button id="bm">SND</button><button id="bt">TOUCH</button></div>
@@ -91,7 +88,7 @@ function show(h){$('op').innerHTML=h;$('ov').style.display='flex'}
 function menu(){state='menu';G=null;show(`<h1 style="font-size:26px">TEDDY WANTS A HUG</h1><div style="opacity:.7;font-size:13px">Hack the terminals. Hide. Escape. Do not get caught.</div><div style="opacity:.5;font-size:11px;margin-top:4px">${bestS?'Best score '+bestS:'Endless stages'}</div>
 <div class="gd"><div><span>✥</span>MOVE<br>WASD / stick</div><div><span>▣</span>HACK<br>E / INTERACT</div><div><span>▯</span>HIDE<br>lockers</div><div><span>⇨</span>ESCAPE<br>green door</div></div>
 <div style="font-size:11px;opacity:.6">Shift sprint (noisy) · F light · Q ping · P pause · M mute</div>
-<button class="bt" data-a="play">PLAY</button><button class="bt" data-a="how">HOW TO PLAY</button><div style="opacity:.7;font-size:11px;margin-top:10px;line-height:1.6">Designed and Directed by Farooq<br>Built with Claude, an AI made by Anthropic<br>v1.2</div>`)}
+<button class="bt" data-a="play">PLAY</button><button class="bt" data-a="how">HOW TO PLAY</button>${best>1?`<button class="bt" data-a="cont">CONTINUE FROM BEST (STAGE ${best})</button>`:''}<div style="opacity:.7;font-size:11px;margin-top:10px;line-height:1.6">Designed and Directed by Farooq<br>Built with Claude, an AI made by Anthropic<br>v1.2</div>`)}
 function saveS(){if(score>bestS){bestS=score;try{localStorage.setItem('s9score',bestS)}catch(e){}}}
 function over(){state='over';saveS();show(`<h2 style="color:#ff4a4a">CAUGHT</h2><p>Stage ${stage} · Best stage ${best}</p><p style="font-size:22px;color:#ffd35a">SCORE ${score}</p><p>Best score ${bestS}</p><button class="bt" data-a="retry">RETRY STAGE</button><button class="bt" data-a="restart">RESTART STAGE 1</button><button class="bt" data-a="menu">MENU</button>`)}
 function pause(){if(state=='play'){state='pause';show(`<h2>PAUSED</h2><button class="bt" data-a="resume">RESUME</button><button class="bt" data-a="how">HOW TO PLAY</button><button class="bt" data-a="menu">QUIT TO MENU</button>`)}else if(state=='pause'){state='play';$('ov').style.display='none'}}
@@ -99,7 +96,7 @@ function guide(){show(`<h2>HOW TO PLAY</h2><div style="text-align:left;font-size
 <p><b style="color:#ffd35a">GOAL</b><br>Hack every terminal in the sector, then walk into the exit door. It turns green when it is unlocked. Each cleared stage is harder.</p>
 <p><b style="color:#ffd35a">CONTROLS</b><br>Desktop: WASD or arrows move, Shift sprint, E or Space interact, F flashlight, Q ping, P or Esc pause, M mute.<br>Touch: drag on the left side to move (the light follows), use INTERACT, SPRINT (hold) and LIGHT on the right.</p>
 <p><b style="color:#ffd35a">HACKING</b><br>Stand near a terminal and press INTERACT. Four puzzles appear at random:<br>• Sequence: watch the pads, repeat the order (keys 1-4).<br>• Signal Lock: press LOCK or Space while the bar is in the green zone.<br>• Wire Connect: tap a left color, then its match on the right.<br>• Code Bypass: type the 4-digit code from the top readout, then OK.<br>A mistake closes the window and makes noise. The monster keeps moving while you hack, so tap ✕ EXIT if it gets close.</p>
-<p><b style="color:#ffd35a">THE MONSTER</b><br>It patrols the rooms. It walks to any noise it hears (red ripples): sprinting, noise traps and failed hacks. If it sees you it chases. Break line of sight or hide in a locker and it loses you. From stage 4 it will check a locker if it saw you go in, so hide out of sight. At stage 6 and up a second one appears.</p>
+<p><b style="color:#ffd35a">THE MONSTER</b><br>It patrols the rooms. It walks to any noise it hears (red ripples): sprinting, noise traps and failed hacks. If it sees you it chases. Break line of sight or hide in a locker and it loses you. From stage 4, if it is close and sees you go into a locker, it comes to check it. A warning appears, so leave the locker and run. Hide while it is far away or out of sight and you are safe. At stage 6 and up a second one appears.</p>
 <p><b style="color:#ffd35a">STAY ALIVE</b><br>Heartbeat and red glow at the screen edge show where it is. Walk when it is near, sprint only to escape. Stamina refills when you stop. The ◎ PING shows the way to the next terminal or the exit (10 s cooldown).</p>
 <p><b style="color:#ffd35a">STAGE NOTES</b><br>Stage 2+: glittering floor traps are loud if you sprint over them. Stage 3+: the flashlight drains, so grab green battery pickups. Stage 4+: faster monster. Stage 3+: each hacked terminal changes the floor color, and when the exit opens, blinking dots mark the path to it.</p>
 <p><b style="color:#ffd35a">SMALL GUARDS</b><br>From stage 3, small guards patrol the sector. Every stage brings a new shape and behavior. Touching one catches you, but they cannot see into lockers. They glow faintly in the dark.<br>• Roller (round): bounces around in straight lines.<br>• Blocky (square): patrols from room to room.<br>• Dart (triangle): dashes at you when it sees you, then rests.<br>• Orbiter (diamond): circles a terminal, so time your hack.<br>• Hunter (hexagon): slowly tracks you through corridors.<br>• Spark (star): fast and erratic.<br>From stage 5 two types mix, and later stages add more guards.</p>
@@ -116,7 +113,7 @@ if(p.hid){p.hid=0;SFX.lock();return}
 let b=null,bd=44;for(const o of[...G.terms.filter(t=>!t.done),...G.lock,G.exit]){const d=Math.hypot(o.x-p.x,o.y-p.y);if(d<bd){bd=d;b=o}}
 if(!b)return;
 if(b.k=='t')openMG(b);
-else if(b.k=='l'){p.hid=1;p.lk=b;p.x=b.x;p.y=b.y;SFX.lock();if(G.st>=4)for(const m of G.m)if(m.st=='chase'&&Math.hypot(m.x-p.x,m.y-p.y)<380&&los(m.x,m.y,p.x,p.y)){m.st='check';m.lk=b;go(m,b.x,b.y)}}
+else if(b.k=='l'){p.hid=1;p.lk=b;p.x=b.x;p.y=b.y;SFX.lock();if(G.st>=4)for(const m of G.m)if(m.st=='chase'&&Math.hypot(m.x-p.x,m.y-p.y)<170&&los(m.x,m.y,p.x,p.y)){m.st='check';m.lk=b;go(m,b.x,b.y);toast('IT SAW YOU HIDE! LEAVE AND RUN')}}
 else toast(G.hacked>=G.terms.length?'Exit is open - move into the door':'LOCKED: '+(G.terms.length-G.hacked)+' terminal(s) left')}
 function ping(){if(state=='play'&&G.wc<=0){G.wf=2.2;G.wc=10;SFX.click()}}
 /* mini-games */
