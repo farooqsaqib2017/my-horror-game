@@ -27,12 +27,9 @@ h1{margin:0 0 4px;color:#ff4a4a;letter-spacing:4px;font-size:30px}h2{margin:0 0 
 #fb{position:relative;height:44px;background:#222;border-radius:8px;margin:14px 0;overflow:hidden}#fz{position:absolute;top:0;bottom:0;background:#3c5a}#fk{position:absolute;top:0;bottom:0;width:6px;background:#fff}
 .wr{display:flex;justify-content:space-around;gap:20px}.wr div{display:flex;flex-direction:column;gap:10px}.nd{width:64px;height:52px;border:3px solid #0000}.nd.on{border-color:#fff}.nd.dn{border-color:#fff;opacity:.35}
 .rd{font:700 30px monospace;letter-spacing:10px;background:#000;border-radius:8px;padding:10px;margin:6px 0;color:#5f8}.kp{min-height:56px;font-size:20px}.big{width:100%;min-height:64px;font-size:20px}
-</style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9778514670581715"
-     crossorigin="anonymous"></script>
-</head><body>
+</style></head><body>
 <canvas id="c"></canvas>
-<div id="hud"><span id="hs"></span><span id="ht"></span><span>STA <span class="bar"><i id="hst" style="background:#5ad"></i></span></span><span>BAT <span class="bar"><i id="hba" style="background:#fc4"></i></span></span>
+<div id="hud"><span id="hs"></span><span id="ht"></span><span id="hp" style="color:#ffd35a"></span><span>STA <span class="bar"><i id="hst" style="background:#5ad"></i></span></span><span>BAT <span class="bar"><i id="hba" style="background:#fc4"></i></span></span>
 <button id="bw">◎ PING</button><button id="bp">II</button><button id="bm">SND</button><button id="bt">TOUCH</button></div>
 <div id="toast"></div><div id="ban"></div>
 <div id="jz"></div><div id="jb"><i></i></div>
@@ -43,8 +40,8 @@ h1{margin:0 0 4px;color:#ff4a4a;letter-spacing:4px;font-size:30px}h2{margin:0 0 
 const $=i=>document.getElementById(i),rnd=n=>Math.random()*n|0,cv=$('c'),cx=cv.getContext('2d'),lm=document.createElement('canvas'),lx=lm.getContext('2d');
 const T=32,MW=44,MH=30,D4=[[1,0],[-1,0],[0,1],[0,-1]],TH=[['Security Office',210],['Assembly Line',30],['Maintenance Tunnels',140],['Power Grid',50],['Executive Vault',280],['Sub-Level Archive',190]];
 const CL=['#e33','#3c5','#38f','#fc2'],TN=['SEQUENCE MEMORY','SIGNAL LOCK','WIRE CONNECT','CODE BYPASS'];
-let W,H,DPR,S,G=null,state='menu',stage=1,best=1,mute=false,MG=null,touchOn=('ontouchstart' in window)||navigator.maxTouchPoints>0,sprT=false,K={},J={x:0,y:0},AC;
-try{best=+localStorage.getItem('s9best')||1}catch(e){}
+let W,H,DPR,S,G=null,state='menu',stage=1,best=1,score=0,sc0=0,bestS=0,bonus=0,mute=false,MG=null,touchOn=('ontouchstart' in window)||navigator.maxTouchPoints>0,sprT=false,K={},J={x:0,y:0},AC;
+try{best=+localStorage.getItem('s9best')||1;bestS=+localStorage.getItem('s9score')||0}catch(e){}
 function rs(){DPR=devicePixelRatio||1;W=innerWidth;H=innerHeight;for(const k of[cv,lm]){k.width=W*DPR;k.height=H*DPR}cv.style.width=W+'px';cv.style.height=H+'px';S=Math.max(.7,Math.min(W,H)/520)}
 addEventListener('resize',rs);rs();
 /* audio */
@@ -83,15 +80,26 @@ ms.forEach(m=>wp(o,m));return o}}
 function wp(o,m){const r=o.rooms[rnd(o.rooms.length)];m.f=bfs(o.g,r.cx,r.cy);m.st='patrol';m.w=0}
 function go(m,x,y){m.f=bfs(G.g,Math.min(MW-1,x/T|0),Math.min(MH-1,y/T|0))}
 /* game flow */
-function startStage(n){au();stage=n;G=build(n);state='intro';G.it=1.8;$('ov').style.display='none';const b=$('ban');b.innerHTML='STAGE '+n+'<b>'+G.th[0].toUpperCase()+'</b>';b.style.display='flex';setTimeout(()=>{b.style.display='none'},1800)}
+function startStage(n){au();stage=n;G=build(n);sc0=score;G.tm=0;G.ch=0;state='intro';G.it=1.8;$('ov').style.display='none';const b=$('ban');b.innerHTML='STAGE '+n+'<b>'+G.th[0].toUpperCase()+'</b>'+(bonus?'<div style="color:#ffd35a;margin-top:10px">STAGE CLEAR BONUS +'+bonus+'</div>':'');bonus=0;b.style.display='flex';setTimeout(()=>{b.style.display='none'},1800)}
 function show(h){$('op').innerHTML=h;$('ov').style.display='flex'}
-function menu(){state='menu';G=null;show(`<h1>SECTOR-09</h1><div style="opacity:.7;font-size:13px">Hack the terminals. Hide. Escape. Do not get caught.</div>
+function menu(){state='menu';G=null;show(`<h1>SECTOR-09</h1><div style="opacity:.7;font-size:13px">Hack the terminals. Hide. Escape. Do not get caught.</div><div style="opacity:.5;font-size:11px;margin-top:4px">v1.1 · Endless stages${bestS?' · Best score '+bestS:''}</div>
 <div class="gd"><div><span>✥</span>MOVE<br>WASD / stick</div><div><span>▣</span>HACK<br>E / INTERACT</div><div><span>▯</span>HIDE<br>lockers</div><div><span>⇨</span>ESCAPE<br>green door</div></div>
 <div style="font-size:11px;opacity:.6">Shift sprint (noisy) · F light · Q ping · P pause · M mute</div>
-<button class="bt" data-a="play">PLAY</button>${best>1?`<button class="bt" data-a="cont">CONTINUE FROM BEST (STAGE ${best})</button>`:''}`)}
-function over(){state='over';show(`<h2 style="color:#ff4a4a">CAUGHT</h2><p>Stage ${stage} · Best ${best}</p><button class="bt" data-a="retry">RETRY STAGE</button><button class="bt" data-a="restart">RESTART STAGE 1</button><button class="bt" data-a="menu">MENU</button>`)}
-function pause(){if(state=='play'){state='pause';show(`<h2>PAUSED</h2><button class="bt" data-a="resume">RESUME</button><button class="bt" data-a="menu">QUIT TO MENU</button>`)}else if(state=='pause'){state='play';$('ov').style.display='none'}}
-$('ov').onclick=e=>{const a=e.target.dataset.a;if(!a)return;au();if(a=='play')startStage(1);else if(a=='cont')startStage(best);else if(a=='retry')startStage(stage);else if(a=='restart')startStage(1);else if(a=='resume')pause();else if(a=='menu')menu()};
+<button class="bt" data-a="play">PLAY</button><button class="bt" data-a="how">HOW TO PLAY</button>${best>1?`<button class="bt" data-a="cont">CONTINUE FROM BEST (STAGE ${best})</button>`:''}`)}
+function saveS(){if(score>bestS){bestS=score;try{localStorage.setItem('s9score',bestS)}catch(e){}}}
+function over(){state='over';saveS();show(`<h2 style="color:#ff4a4a">CAUGHT</h2><p>Stage ${stage} · Best stage ${best}</p><p style="font-size:22px;color:#ffd35a">SCORE ${score}</p><p>Best score ${bestS}</p><button class="bt" data-a="retry">RETRY STAGE</button><button class="bt" data-a="restart">RESTART STAGE 1</button><button class="bt" data-a="menu">MENU</button>`)}
+function pause(){if(state=='play'){state='pause';show(`<h2>PAUSED</h2><button class="bt" data-a="resume">RESUME</button><button class="bt" data-a="how">HOW TO PLAY</button><button class="bt" data-a="menu">QUIT TO MENU</button>`)}else if(state=='pause'){state='play';$('ov').style.display='none'}}
+function guide(){show(`<h2>HOW TO PLAY</h2><div style="text-align:left;font-size:13px;line-height:1.5">
+<p><b style="color:#ffd35a">GOAL</b><br>Hack every terminal in the sector, then walk into the exit door. It turns green when it is unlocked. Each cleared stage is harder.</p>
+<p><b style="color:#ffd35a">CONTROLS</b><br>Desktop: WASD or arrows move, Shift sprint, E or Space interact, F flashlight, Q ping, P or Esc pause, M mute.<br>Touch: drag on the left side to move (the light follows), use INTERACT, SPRINT (hold) and LIGHT on the right.</p>
+<p><b style="color:#ffd35a">HACKING</b><br>Stand near a terminal and press INTERACT. Four puzzles appear at random:<br>• Sequence: watch the pads, repeat the order (keys 1-4).<br>• Signal Lock: press LOCK or Space while the bar is in the green zone.<br>• Wire Connect: tap a left color, then its match on the right.<br>• Code Bypass: type the 4-digit code from the top readout, then OK.<br>A mistake closes the window and makes noise. The monster keeps moving while you hack, so tap ✕ EXIT if it gets close.</p>
+<p><b style="color:#ffd35a">THE MONSTER</b><br>It patrols the rooms. It walks to any noise it hears (red ripples): sprinting, noise traps and failed hacks. If it sees you it chases. Break line of sight or hide in a locker and it loses you. From stage 4 it will check a locker if it saw you go in, so hide out of sight. At stage 6 and up a second one appears.</p>
+<p><b style="color:#ffd35a">STAY ALIVE</b><br>Heartbeat and red glow at the screen edge show where it is. Walk when it is near, sprint only to escape. Stamina refills when you stop. The ◎ PING shows the way to the next terminal or the exit (10 s cooldown).</p>
+<p><b style="color:#ffd35a">STAGE NOTES</b><br>Stage 2+: glittering floor traps are loud if you sprint over them. Stage 3+: the flashlight drains, so grab green battery pickups. Stage 4+: faster monster.</p>
+<p><b style="color:#ffd35a">SCORING</b><br>• Hack a terminal: 100 + 10 per stage.<br>• Battery pickup: 25.<br>• Clear a stage: 200 + 50 per stage.<br>• Speed bonus: up to 120, minus 1 for each second spent.<br>• Ghost bonus: 150 if the monster never spotted you that stage.<br>Your score carries over between stages. Retrying a stage restores the score you had when it started. Your best score is saved on this device.</p>
+<p><b style="color:#ffd35a">VERSION AND STAGES</b><br>Sector-09 v1.1. There is no final stage: stages are generated endlessly (1, 2, 3 and on). Terminals grow from 2 to a maximum of 5 (reached at stage 7). Monster speed keeps rising up to stage 12. Your best stage is saved on this device.</p></div>
+<button class="bt" data-a="back">BACK</button>`)}
+$('ov').onclick=e=>{const a=e.target.dataset.a;if(!a)return;au();if(a=='play'){score=0;startStage(1)}else if(a=='cont'){score=0;startStage(best)}else if(a=='retry'){score=sc0;startStage(stage)}else if(a=='restart'){score=0;startStage(1)}else if(a=='resume')pause();else if(a=='menu')menu();else if(a=='how')guide();else if(a=='back'){if(state=='pause'){state='play';pause()}else menu()}};
 let tt;function toast(s){const t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,1700)}
 function ripple(x,y,l){G.rip.push({x,y,r:0,max:l});for(const m of G.m)if((m.st=='patrol'||m.st=='inv')&&Math.hypot(m.x-x,m.y-y)<l){m.st='inv';m.w=0;go(m,x,y)}}
 function caught(){if(state!='play')return;state='scare';G.sc=0;if(MG)closeMG();SFX.scare()}
@@ -107,7 +115,7 @@ function ping(){if(state=='play'&&G.wc<=0){G.wf=2.2;G.wc=10;SFX.click()}}
 /* mini-games */
 function openMG(t){MG={t,tm:[],raf:0,key:null};$('mgt').textContent=TN[t.type];$('mgb').innerHTML='';$('mg').style.display='flex';SFX.click();GM[t.type]($('mgb'),ok=>closeMG(ok))}
 function closeMG(ok){if(!MG)return;MG.tm.forEach(clearTimeout);cancelAnimationFrame(MG.raf);const t=MG.t;MG=null;$('mg').style.display='none';
-if(ok===true){t.done=1;G.hacked++;SFX.good();if(G.hacked>=G.terms.length){setTimeout(SFX.unl,400);toast('EXIT UNLOCKED')}else toast('TERMINAL HACKED '+G.hacked+'/'+G.terms.length)}
+if(ok===true){t.done=1;G.hacked++;const pts=100+G.st*10;score+=pts;SFX.good();if(G.hacked>=G.terms.length){setTimeout(SFX.unl,400);toast('EXIT UNLOCKED +'+pts)}else toast('TERMINAL HACKED '+G.hacked+'/'+G.terms.length+' +'+pts)}
 else if(ok===false){SFX.bad();ripple(t.x,t.y,450);toast('ACCESS DENIED - NOISE!')}}
 $('mgx').onclick=()=>closeMG();
 const GM=[
@@ -151,22 +159,22 @@ const jup=e=>{if(e.pointerId!=jid)return;jid=null;J.x=J.y=0;jb.style.display='no
 $('ti').onpointerdown=e=>{e.preventDefault();act()};$('tl').onpointerdown=e=>{e.preventDefault();tl()};
 $('ts').onpointerdown=e=>{e.preventDefault();sprT=true;$('ts').classList.add('on')};$('ts').onpointerup=$('ts').onpointercancel=$('ts').onpointerleave=()=>{sprT=false;$('ts').classList.remove('on')};
 /* update */
-function upd(dt){const p=G.p;let ix=0,iy=0,moved=0;
+function upd(dt){const p=G.p;G.tm+=dt;let ix=0,iy=0,moved=0;
 if(!MG&&!p.hid){ix=(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0)+J.x;iy=(K.s||K.arrowdown?1:0)-(K.w||K.arrowup?1:0)+J.y;const l=Math.hypot(ix,iy);if(l>1){ix/=l;iy/=l}moved=l>.12}
 const sp=moved&&(K.shift||sprT)&&p.sta>0&&!p.lock;
 if(sp){p.sta-=28*dt;if(p.sta<=0){p.sta=0;p.lock=1}}else{p.sta=Math.min(100,p.sta+18*dt);if(p.lock&&p.sta>25)p.lock=0}
 if(moved){const v=sp?155:95;mv(p,ix*v*dt,iy*v*dt,p.r);p.a=Math.atan2(iy,ix);G.stT-=dt;if(G.stT<=0){G.stT=sp?.26:.4;nz(.05,sp?.1:.05,350);if(sp){G.rT-=1;ripple(p.x,p.y,150)}}}
 if(G.st>=3&&p.fl&&p.bat>0){p.bat=Math.max(0,p.bat-1.3*dt)}
 G.wf=Math.max(0,G.wf-dt);G.wc=Math.max(0,G.wc-dt);
-for(const b of G.bats)if(!b.got&&Math.hypot(b.x-p.x,b.y-p.y)<18){b.got=1;p.bat=Math.min(100,p.bat+40);SFX.good();toast('BATTERY +40')}
+for(const b of G.bats)if(!b.got&&Math.hypot(b.x-p.x,b.y-p.y)<18){b.got=1;p.bat=Math.min(100,p.bat+40);score+=25;SFX.good();toast('BATTERY +40 · +25 PTS')}
 if(sp)for(const t of G.traps)if(t.cd<=0&&Math.hypot(t.x-p.x,t.y-p.y)<16){t.cd=8;SFX.glass();ripple(t.x,t.y,400);toast('NOISE TRAP!')}
 for(const t of G.traps)t.cd=Math.max(0,t.cd-dt);
-if(G.hacked>=G.terms.length&&!p.hid&&!MG&&Math.hypot(G.exit.x-p.x,G.exit.y-p.y)<20){SFX.unl();const n=stage+1;if(n>best){best=n;try{localStorage.setItem('s9best',best)}catch(e){}}return startStage(n)}
+if(G.hacked>=G.terms.length&&!p.hid&&!MG&&Math.hypot(G.exit.x-p.x,G.exit.y-p.y)<20){SFX.unl();const bo=200+G.st*50+Math.max(0,Math.round(120-G.tm))+(G.ch?0:150);score+=bo;bonus=bo;saveS();const n=stage+1;if(n>best){best=n;try{localStorage.setItem('s9best',best)}catch(e){}}return startStage(n)}
 for(const r of G.rip){r.r+=260*dt}G.rip=G.rip.filter(r=>r.r<r.max);
 let dm=1e9,da=0;for(const m of G.m){ai(m,dt);const d=Math.hypot(m.x-p.x,m.y-p.y);if(d<dm){dm=d;da=Math.atan2(m.y-p.y,m.x-p.x)}}
 G.dm=dm;G.da=da;if(dm<380){G.hb-=dt;if(G.hb<=0){G.hb=.3+dm/380*.9;const v=.05+.25*(1-dm/380);tn(55,.13,'sine',v*1.6,-15);tn(50,.13,'sine',v*1.2,-15,.17)}}}
 function ai(m,dt){const p=G.p,d=Math.hypot(p.x-m.x,p.y-m.y),vis=!p.hid&&(d<(m.st=='chase'?380:250)||d<46)&&los(m.x,m.y,p.x,p.y);
-if(vis){if(m.st!='chase')tn(220,.5,'sawtooth',.08,260);m.st='chase';m.last={x:p.x,y:p.y};m.lost=0}
+if(vis){if(m.st!='chase'){tn(220,.5,'sawtooth',.08,260);G.ch=1}m.st='chase';m.last={x:p.x,y:p.y};m.lost=0}
 else if(m.st=='chase'){m.lost+=dt;if(m.lost>1.3){m.st='inv';m.w=0;go(m,m.last.x,m.last.y)}}
 let sp=m.st=='chase'?G.cs:G.ps,tx=null,ty=0;
 if(m.st=='chase'){m.ft-=dt;if(m.ft<=0){m.ft=.3;go(m,m.last.x,m.last.y)}}
@@ -204,7 +212,7 @@ if(near&&!MG&&state=='play'){cx.fillStyle='#fff';cx.font='bold 11px monospace';c
 cx.setTransform(DPR,0,0,DPR,0,0);
 if(G.dm<380){const k=1-G.dm/380,R=Math.max(W,H),gx=W/2+Math.cos(G.da)*R*.62,gy=H/2+Math.sin(G.da)*R*.62,g=cx.createRadialGradient(gx,gy,0,gx,gy,R*.5);g.addColorStop(0,`rgba(255,0,0,${k*.6})`);g.addColorStop(1,'rgba(255,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
 if(state=='scare'){const k=G.sc;cx.fillStyle=`rgba(${k%.2<.1?'120,0,0':'0,0,0'},.92)`;cx.fillRect(0,0,W,H);const s=Math.min(W,H)*(.3+k*.5),ox=(Math.random()-.5)*20,oy=(Math.random()-.5)*20;cx.translate(W/2+ox,H/2+oy);cx.fillStyle='#531';cx.beginPath();cx.arc(0,0,s,0,7);cx.fill();cx.fillStyle='#f11';cx.beginPath();cx.arc(-s*.4,-s*.15,s*.17,0,7);cx.arc(s*.4,-s*.15,s*.17,0,7);cx.fill();cx.fillStyle='#000';cx.fillRect(-s*.55,s*.3,s*1.1,s*.25);cx.fillStyle='#eee';for(let i=-5;i<5;i++)cx.fillRect(i*s*.11,s*.3,s*.07,s*.12)}}
-function hud(){const p=G.p;$('hs').textContent='STAGE '+stage+' BEST '+best;$('ht').textContent='TERMINALS '+G.hacked+'/'+G.terms.length;$('hst').style.width=p.sta+'%';$('hst').style.background=p.lock?'#c44':'#5ad';$('hba').style.width=p.bat+'%';$('bw').textContent=G.wc>0?'◎ '+Math.ceil(G.wc):'◎ PING'}
+function hud(){const p=G.p;$('hs').textContent='STAGE '+stage+' BEST '+best;$('ht').textContent='TERMINALS '+G.hacked+'/'+G.terms.length;$('hp').textContent='SCORE '+score;$('hst').style.width=p.sta+'%';$('hst').style.background=p.lock?'#c44':'#5ad';$('hba').style.width=p.bat+'%';$('bw').textContent=G.wc>0?'◎ '+Math.ceil(G.wc):'◎ PING'}
 let lt=0;function fr(t){requestAnimationFrame(fr);const dt=Math.min(.05,(t-lt)/1000||0);lt=t;if(!G)return;
 if(state=='play')upd(dt);else if(state=='intro'){G.it-=dt;if(G.it<=0)state='play'}else if(state=='scare'){G.sc+=dt;if(G.sc>1.2)over()}
 if(G){draw();hud()}}
