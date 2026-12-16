@@ -58,24 +58,24 @@ function los(a,b,c,d){const n=Math.hypot(c-a,d-b)/8|0;for(let k=1;k<n;k++)if(sol
 function corr(g,a,b){const h=(y,x1,x2)=>{for(let x=Math.min(x1,x2);x<=Math.max(x1,x2);x++)g[y][x]=0},v=(x,y1,y2)=>{for(let y=Math.min(y1,y2);y<=Math.max(y1,y2);y++)g[y][x]=0};if(rnd(2)){h(a.cy,a.cx,b.cx);v(b.cx,a.cy,b.cy)}else{v(a.cx,a.cy,b.cy);h(b.cy,a.cx,b.cx)}}
 /* stage generation */
 function build(st){for(;;){const g=Array.from({length:MH},()=>Array(MW).fill(1)),rooms=[];
-for(let n=0;n<90&&rooms.length<9;n++){const w=5+rnd(6),h=5+rnd(5),x=1+rnd(MW-w-2),y=1+rnd(MH-h-2);if(rooms.some(r=>x<r.x+r.w+2&&x+w+2>r.x&&y<r.y+r.h+2&&y+h+2>r.y))continue;rooms.push({x,y,w,h,cx:x+w/2|0,cy:y+h/2|0})}
-if(rooms.length<6)continue;
+for(let n=0;n<90&&rooms.length<9;n++){const w=5+rnd(6),h=5+rnd(5),x=1+rnd(MW-w-2),y=1+rnd(MH-h-2);if(rooms.some(r=>x<r.x+r.w+2&&x+w+2>r.x&&y<r.y+r.h+2&&y+h+2>r.y));rooms.push({x,y,w,h,cx:x+w/2|0,cy:y+h/2|0})}
+if(rooms.length<6);
 rooms.forEach(r=>{for(let j=r.y;j<r.y+r.h;j++)for(let i=r.x;i<r.x+r.w;i++)g[j][i]=0});
 for(let i=1;i<rooms.length;i++)corr(g,rooms[i-1],rooms[i]);corr(g,rooms[0],rooms[rooms.length-1]);
-const r0=rooms[0],d=bfs(g,r0.cx,r0.cy);if(rooms.some(r=>d[r.cy][r.cx]<0))continue;
+const r0=rooms[0],d=bfs(g,r0.cx,r0.cy);if(rooms.some(r=>d[r.cy][r.cx]<0));
 const ex=rooms.slice(1).sort((a,b)=>d[b.cy][b.cx]-d[a.cy][a.cx])[0],used=new Set([r0.cy*MW+r0.cx,ex.cy*MW+ex.cx]);
-const tile=(r,edge)=>{for(let k=0;k<60;k++){const i=r.x+rnd(r.w),j=r.y+rnd(r.h);if(edge&&!(i==r.x||j==r.y||i==r.x+r.w-1||j==r.y+r.h-1))continue;if(used.has(j*MW+i))continue;used.add(j*MW+i);return{x:(i+.5)*T,y:(j+.5)*T}}return{x:(r.cx+.5)*T,y:(r.cy+.5)*T}};
+const tile=(r,edge)=>{for(let k=0;k<60;k++){const i=r.x+rnd(r.w),j=r.y+rnd(r.h);if(edge&&!(i==r.x||j==r.y||i==r.x+r.w-1||j==r.y+r.h-1));if(used.has(j*MW+i));used.add(j*MW+i);return{x:(i+.5)*T,y:(j+.5)*T}}return{x:(r.cx+.5)*T,y:(r.cy+.5)*T}};
 const others=rooms.filter(r=>r!=r0&&r!=ex).sort(()=>Math.random()-.5),nt=Math.min(5,2+((st-1)>>1));
 const terms=Array.from({length:nt},(_,i)=>({k:'t',...tile(others[i%others.length]),type:rnd(4),done:0})),
 lock=Array.from({length:st==1?7:Math.max(3,7-st)},(_,i)=>({k:'l',...tile(rooms[i%rooms.length],1)})),
 bats=[],traps=[];
 if(st>=3)for(let i=0;i<3;i++)bats.push({...tile(rooms[rnd(rooms.length)]),got:0});
-if(st>=2)for(let n=0,c=Math.min(12,3+st);n<c;){const r=rooms[rnd(rooms.length)];if(r==r0)continue;traps.push({...tile(r),cd:0});n++}
+if(st>=2)for(let n=0,c=Math.min(12,3+st);n<c;){const r=rooms[rnd(rooms.length)];if(r==r0);traps.push({...tile(r),cd:0});n++}
 const nm=st>=6?2:1,ms=[],pool=rooms.filter(r=>r!=r0&&d[r.cy][r.cx]>10);
 for(let i=0;i<nm;i++){const r=pool[rnd(pool.length)]||ex;ms.push({x:(r.cx+.5)*T,y:(r.cy+.5)*T,a:0,st:'patrol',f:null,ft:0,w:0,lost:0,last:{x:0,y:0},col:i?'#406':'#531'})}
 const o={g,rooms,st,th:TH[(st-1)%6],terms,lock,bats,traps,m:ms,hacked:0,rip:[],wf:0,wc:0,hb:0,dm:1e9,da:0,stT:0,rT:0,ps:48+Math.min(st,10)*3,cs:84+Math.min(st,12)*7,
 exit:{k:'e',x:(ex.cx+.5)*T,y:(ex.cy+.5)*T},p:{x:(r0.cx+.5)*T,y:(r0.cy+.5)*T,r:9,a:0,sta:100,bat:100,fl:1,hid:0,lk:null,lock:0}};
-if(![...terms,...lock,o.exit].every(t=>d[t.y/T|0][t.x/T|0]>=0))continue;
+if(![...terms,...lock,o.exit].every(t=>d[t.y/T|0][t.x/T|0]>=0));
 ms.forEach(m=>wp(o,m));o.mi=[];
 if(st>=3){const k=(st-3)%6,tys=[k];if(st>=5)tys.push((k+5)%6);const c=Math.min(5,st<5?2:3+((st-5)>>2)),pr=rooms.filter(r=>r!=r0&&d[r.cy][r.cx]>6);
 for(let i=0;i<c;i++){const tp=tys[rnd(tys.length)],r=pr[rnd(pr.length)]||ex,t=tp==3?terms[i%terms.length]:tile(r),a=Math.random()*6.28;o.mi.push({ty:tp,x:t.x,y:t.y,vx:Math.cos(a),vy:Math.sin(a),s:0,st:0,hx:t.x,hy:t.y,f:null,ft:0,ph:Math.random()*6.28})}}
@@ -88,7 +88,7 @@ function show(h){$('op').innerHTML=h;$('ov').style.display='flex'}
 function menu(){state='menu';G=null;show(`<h1 style="font-size:26px">TEDDY WANTS A HUG</h1><div style="opacity:.7;font-size:13px">Hack the terminals. Hide. Escape. Do not get caught.</div><div style="opacity:.5;font-size:11px;margin-top:4px">${bestS?'Best score '+bestS:'Endless stages'}</div>
 <div class="gd"><div><span>✥</span>MOVE<br>WASD / stick</div><div><span>▣</span>HACK<br>E / INTERACT</div><div><span>▯</span>HIDE<br>lockers</div><div><span>⇨</span>ESCAPE<br>green door</div></div>
 <div style="font-size:11px;opacity:.6">Shift sprint (noisy) · F light · Q ping · P pause · M mute</div>
-<button class="bt" data-a="play">PLAY</button><button class="bt" data-a="how">HOW TO PLAY</button>${best>1?`<button class="bt" data-a="cont">CONTINUE FROM BEST (STAGE ${best})</button>`:''}<div style="opacity:.7;font-size:11px;margin-top:10px;line-height:1.6">Designed and Directed by Farooq<br>Built with Claude, an AI made by Anthropic<br>v1.2</div>`)}
+<button class="bt" data-a="play">PLAY</button><button class="bt" data-a="how">HOW TO PLAY</button><div style="opacity:.7;font-size:11px;margin-top:10px;line-height:1.6">Designed and Directed by Farooq<br>Built with Claude, an AI made by Anthropic<br>v1.2</div>`)}
 function saveS(){if(score>bestS){bestS=score;try{localStorage.setItem('s9score',bestS)}catch(e){}}}
 function over(){state='over';saveS();show(`<h2 style="color:#ff4a4a">CAUGHT</h2><p>Stage ${stage} · Best stage ${best}</p><p style="font-size:22px;color:#ffd35a">SCORE ${score}</p><p>Best score ${bestS}</p><button class="bt" data-a="retry">RETRY STAGE</button><button class="bt" data-a="restart">RESTART STAGE 1</button><button class="bt" data-a="menu">MENU</button>`)}
 function pause(){if(state=='play'){state='pause';show(`<h2>PAUSED</h2><button class="bt" data-a="resume">RESUME</button><button class="bt" data-a="how">HOW TO PLAY</button><button class="bt" data-a="menu">QUIT TO MENU</button>`)}else if(state=='pause'){state='play';$('ov').style.display='none'}}
@@ -206,7 +206,7 @@ function draw(){const p=G.p,hue=G.th[1],t=performance.now()/1000;cx.setTransform
 const i0=Math.max(0,Math.floor((p.x-W/2/S)/T)),i1=Math.min(MW-1,Math.ceil((p.x+W/2/S)/T)),j0=Math.max(0,Math.floor((p.y-H/2/S)/T)),j1=Math.min(MH-1,Math.ceil((p.y+H/2/S)/T));
 const fh=G.st>=3?(hue+G.hacked*55)%360:hue,fs=G.st>=3?14+G.hacked*6:14;
 for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const w=G.g[j][i];cx.fillStyle=w?`hsl(${hue} 20% 10%)`:`hsl(${fh} ${fs}% ${(i+j)&1?19:16}%)`;cx.fillRect(i*T,j*T,T,T);if(w&&G.g[j+1]&&!G.g[j+1][i]){cx.fillStyle=`hsl(${hue} 30% 26%)`;cx.fillRect(i*T,j*T+T-4,T,4)}}
-for(const q of G.traps){if(q.cd>0)continue;cx.fillStyle='#fff8';for(let k=0;k<4;k++)cx.fillRect(q.x-8+k*5,q.y-5+(k*7)%9,3,3)}
+for(const q of G.traps){if(q.cd>0);cx.fillStyle='#fff8';for(let k=0;k<4;k++)cx.fillRect(q.x-8+k*5,q.y-5+(k*7)%9,3,3)}
 const near=[...G.terms.filter(q=>!q.done),...G.lock,G.exit].reduce((a,o)=>{const d=Math.hypot(o.x-p.x,o.y-p.y);return d<44&&(!a||d<a.d)?{o,d}:a},null);
 for(const l of G.lock){cx.fillStyle='#556';cx.fillRect(l.x-8,l.y-12,16,24);cx.fillStyle='#223';for(let k=0;k<3;k++)cx.fillRect(l.x-5,l.y-8+k*6,10,2);if(p.hid&&p.lk===l){cx.fillStyle='#fc4';cx.fillRect(l.x-5,l.y-3,10,2)}}
 for(const b of G.bats)if(!b.got){cx.fillStyle='#4f6';cx.fillRect(b.x-5,b.y-8,10,16);cx.fillStyle='#000';cx.fillRect(b.x-2,b.y-11,4,3)}
